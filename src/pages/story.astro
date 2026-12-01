@@ -107,7 +107,7 @@ const words: { ig: string; say?: string; note: string }[] = [
         together. Igbo is a tonal language, so the same word can mean different things when the voice
         rises or falls. Ask an Igbo speaker to say these for you.
       </p>
-      <dl class="glossary">
+      <dl class="glossary" data-stagger="pop">
         {words.map((w) => (
           <div>
             <dt lang="ig">{w.ig}</dt>

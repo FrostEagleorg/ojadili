@@ -62,7 +62,7 @@ const ld = {
 
   <section class="section">
     <div class="wrap book">
-      <figure class="book-cover">
+      <figure class="book-cover" data-panel>
         <img src="/images/cover.jpg" width="1100" height="1618" alt="The cover of Ojadili, Book One: Ojadili carries a wrestler on his shoulders while masked spirits watch" loading="lazy" />
       </figure>
       <div class="prose">
@@ -84,7 +84,7 @@ const ld = {
 
       <div class="chapters">
         <h3>Three chapters</h3>
-        <ol>
+        <ol data-stagger>
           {chapters.map((c) => (
             <li>
               <p class="ch-title"><span lang="ig">{c.ig}</span></p>
@@ -99,7 +99,7 @@ const ld = {
 
   <section class="section">
     <div class="wrap details">
-      <dl>
+      <dl data-stagger>
         <div><dt>Format</dt><dd>{BOOK.trim}</dd></div>
         <div><dt>ISBN</dt><dd>{BOOK.isbn}</dd></div>
         <div><dt>For ages</dt><dd>{BOOK.ages}</dd></div>
@@ -110,7 +110,7 @@ const ld = {
   </section>
 
   <section class="section">
-    <div class="wrap more">
+    <div class="wrap more" data-stagger>
       <a href="/story">
         <span class="more-title">The story behind it</span>
         <span>The old tale, what I changed, and the Igbo words in the book.</span>

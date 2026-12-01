@@ -37,6 +37,14 @@ const nav = [
     <meta property="og:image" content={new URL('/images/cover.jpg', SITE.url).href} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#161a33" />
+    <script is:inline>
+      // Hide what the scroll animations will reveal until they take over (a few ms).
+      // The timeout is a safety net: if the motion script never loads, show everything anyway.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('motion');
+        setTimeout(function () { document.documentElement.classList.remove('motion'); }, 3000);
+      }
+    </script>
     <slot name="head" />
     {ANALYTICS.cloudflareToken && (
       <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: ANALYTICS.cloudflareToken })}></script>
@@ -71,6 +79,9 @@ const nav = [
         <p class="small">© {new Date().getFullYear()} {SITE.author}</p>
       </div>
     </footer>
+    <script>
+      import '../scripts/motion';
+    </script>
   </body>
 </html>
 
