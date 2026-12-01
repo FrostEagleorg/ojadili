@@ -96,7 +96,7 @@ const total = places.length;
 
   <h1 class="sr">{BOOK.title}: {BOOK.subtitle}</h1>
 
-  <aside class="card place-card" id="place-card" data-card aria-live="polite" tabindex="-1" hidden>
+  <aside class="card place-card" id="place-card" data-card data-lenis-prevent aria-live="polite" tabindex="-1" hidden>
     <span class="pointer" aria-hidden="true" data-pointer></span>
     <button class="close" type="button" data-close aria-label="Back to the whole map">×</button>
     {places.map((p, i) => (
@@ -359,6 +359,17 @@ const total = places.length;
     background: radial-gradient(ellipse at 50% 40%, #232850 0%, var(--night) 70%);
     color: var(--nzu);
     overflow: hidden;
+    --fade: 0;
+  }
+  /* Night closes over the map as you scroll past it (driven by src/scripts/motion.ts) */
+  .world::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background: var(--night);
+    opacity: var(--fade);
+    pointer-events: none;
   }
   .viewport { position: absolute; inset: 0; overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none; }
   .viewport:active { cursor: grabbing; }

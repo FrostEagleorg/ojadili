@@ -42,7 +42,7 @@ const village = [
       <div class="people">
         {people.map((p, i) => (
           <article class:list={['person', { flip: i % 2 === 1 }]}>
-            <figure class="art"><img src={p.img} alt={p.alt} loading="lazy" /></figure>
+            <figure class="art" data-panel={i % 2 === 1 ? 'right' : 'left'}><img src={p.img} alt={p.alt} loading="lazy" /></figure>
             <div class="prose">
               <h2>{p.name}</h2>
               {p.text.map((t) => <p>{t}</p>)}
@@ -54,7 +54,7 @@ const village = [
           <ul>
             {village.map((v) => (
               <li>
-                <figure class="art"><img src={v.img} alt={v.alt} width="600" height="473" loading="lazy" /></figure>
+                <figure class="art" data-panel><img src={v.img} alt={v.alt} width="600" height="473" loading="lazy" /></figure>
                 <h3>{v.name}</h3>
                 <p>{v.text}</p>
               </li>
@@ -86,7 +86,7 @@ const village = [
           This map is the first page of the book.
         </p>
       </div>
-      <figure class="art map"><img src="/images/map-umuagu.jpg" alt="Map of the world of Ojadili: Ụmụagụ, Amaeke and the palm grove at the bottom, seven forests, the last forest, the fourteenth river, and the gates of Ala Mmụọ at the top" width="1000" height="1459" /></figure>
+      <figure class="art map" data-panel="right"><img src="/images/map-umuagu.jpg" alt="Map of the world of Ojadili: Ụmụagụ, Amaeke and the palm grove at the bottom, seven forests, the last forest, the fourteenth river, and the gates of Ala Mmụọ at the top" width="1000" height="1459" /></figure>
     </div>
   </section>
 </Base>

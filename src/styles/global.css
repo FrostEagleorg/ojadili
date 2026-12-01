@@ -108,6 +108,13 @@ i[lang='ig'], em[lang='ig'] { font-style: italic; font-weight: 500; }
 /* Image placeholders until the real art goes in */
 .art { background: var(--nzu); border-radius: 6px; overflow: hidden; }
 
+/* Scroll motion (src/scripts/motion.ts): hidden only for the moment before the script takes over */
+.motion [data-panel],
+.motion [data-stagger] > *,
+.motion main :is(h1, h2):not([data-world] *, [data-stagger] *, [data-panel] *),
+.motion [data-world] :is([data-viewport], [data-controls], .hint) { visibility: hidden; }
+[data-panel] { will-change: clip-path; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
