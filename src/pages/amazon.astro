@@ -9,7 +9,14 @@ import { STORES, storeUrl, PICK_STORE_JS } from '../stores';
   <Fragment slot="head">
     <meta name="robots" content="noindex" />
     <script is:inline set:html={`${PICK_STORE_JS}
-location.replace('https://www.' + ojPickStore() + '/dp/${BOOK.asin}');`} />
+(function () {
+  // Wait for the page (and the analytics beacon) to load so this click is counted,
+  // but never hold the reader for more than 1.2 seconds.
+  var url = 'https://www.' + ojPickStore() + '/dp/${BOOK.asin}', done = false;
+  function go() { if (!done) { done = true; location.replace(url); } }
+  window.addEventListener('load', function () { setTimeout(go, 200); });
+  setTimeout(go, 1200);
+})();`} />
   </Fragment>
   <section class="section">
     <div class="wrap prose">

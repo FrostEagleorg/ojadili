@@ -30,5 +30,5 @@ export const BOOK = {
 
 export const ANALYTICS = {
   // Cloudflare Web Analytics token (free, no cookies). Paste it here to switch the counter on.
-  cloudflareToken: '',
+  cloudflareToken: '51b66b38ceb54a1cb9e8e5aec0ffe770',
 };
