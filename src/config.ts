@@ -19,6 +19,10 @@ export const BOOK = {
   ages: '8 to 12',
   price: '30.74',
   currency: 'AUD',
+  // The paperback's Amazon ID (its ISBN-10). Same in every Amazon store.
+  asin: '1064386504',
+  // Fallback link when a visitor's browser can't run the store picker.
+  // Share ojadili.com/amazon instead: it sends each reader to their own country's store.
   // Leave kindle as '' to hide the button.
   paperback: 'https://www.amazon.com.au/dp/1064386504',
   kindle: '',

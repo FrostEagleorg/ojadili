@@ -1,0 +1,27 @@
+---
+// ojadili.com/amazon — the one link to share. Sends each reader straight to
+// the Ojadili paperback in their own country's Amazon store.
+import Base from '../layouts/Base.astro';
+import { BOOK } from '../config';
+import { STORES, storeUrl, PICK_STORE_JS } from '../stores';
+---
+<Base title="Get it on Amazon" description="Ojadili, Book One on Amazon, in your country's store.">
+  <Fragment slot="head">
+    <meta name="robots" content="noindex" />
+    <script is:inline set:html={`${PICK_STORE_JS}
+location.replace('https://www.' + ojPickStore() + '/dp/${BOOK.asin}');`} />
+  </Fragment>
+  <section class="section">
+    <div class="wrap prose">
+      <h1>Taking you to Amazon…</h1>
+      <p>If nothing happens, choose your country:</p>
+      <ul class="stores">
+        {STORES.map((s) => <li><a class="btn" href={storeUrl(s.domain)} rel="noopener">{s.name}</a></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .stores { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+</style>

@@ -1,17 +1,42 @@
 ---
 import { BOOK } from '../config';
+import { STORES, storeUrl, PICK_STORE_JS } from '../stores';
 interface Props { light?: boolean }
 const { light = false } = Astro.props;
 ---
 <div class:list={['buy', { light }]}>
-  <a class="btn btn--solid" href={BOOK.paperback} rel="noopener">Buy the paperback on Amazon</a>
-  {BOOK.kindle && <a class="btn" href={BOOK.kindle} rel="noopener">Get it on Kindle</a>}
+  <div class="row">
+    <a class="btn btn--solid" data-oj-buy href={BOOK.paperback} rel="noopener">Buy the paperback on Amazon</a>
+    {BOOK.kindle && <a class="btn" href={BOOK.kindle} rel="noopener">Get it on Kindle</a>}
+  </div>
+  <details class="stores">
+    <summary>Shopping from another country?</summary>
+    <ul>
+      {STORES.map((s) => <li><a href={storeUrl(s.domain)} rel="noopener">{s.name}</a></li>)}
+    </ul>
+  </details>
 </div>
 
+<script is:inline set:html={`${PICK_STORE_JS}
+(function () {
+  var d = ojPickStore();
+  var names = { 'amazon.com.au': 'Australia', 'amazon.co.uk': 'UK', 'amazon.com': 'US', 'amazon.ca': 'Canada', 'amazon.de': 'Germany', 'amazon.fr': 'France', 'amazon.it': 'Italy', 'amazon.es': 'Spain', 'amazon.nl': 'Netherlands', 'amazon.se': 'Sweden', 'amazon.pl': 'Poland', 'amazon.co.jp': 'Japan' };
+  document.querySelectorAll('[data-oj-buy]').forEach(function (a) {
+    a.href = 'https://www.' + d + '/dp/${BOOK.asin}';
+    if (names[d]) a.textContent = 'Buy the paperback on Amazon ' + names[d];
+  });
+})();`} />
+
 <style>
-  .buy { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .buy { display: grid; gap: 0.75rem; }
+  .row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .stores { font-size: 0.95rem; color: var(--muted); }
+  .stores summary { cursor: pointer; }
+  .stores ul { list-style: none; padding: 0; margin: 0.6rem 0 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; }
   .light .btn--solid { background: var(--palm); border-color: var(--palm); color: var(--night); }
   .light .btn--solid:hover { background: transparent; color: var(--palm); }
   .light .btn { color: var(--nzu); }
   .light .btn:hover { background: var(--nzu); color: var(--night); }
+  .light .stores { color: var(--nzu); }
+  .light .stores a { color: var(--nzu); }
 </style>
