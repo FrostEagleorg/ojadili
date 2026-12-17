@@ -1,0 +1,84 @@
+---
+// Email signup that hands over the free activity pages.
+// Switched on by SIGNUP.action in src/config.ts. While that is empty, the
+// "pack" version shows the plain download button and the "band" version shows nothing.
+import { SIGNUP } from '../config';
+interface Props { variant?: 'pack' | 'band' }
+const { variant = 'pack' } = Astro.props;
+const on = Boolean(SIGNUP.action);
+const pdf = '/downloads/ojadili-activity-pages.pdf';
+const id = `oj-email-${variant}`;
+---
+{on ? (
+  <div class:list={['signup', variant]} data-oj-signup>
+    <form action={SIGNUP.action} method="post">
+      <label for={id}>Your email</label>
+      <div class="fields">
+        <input id={id} type="email" name={SIGNUP.emailField} autocomplete="email" placeholder="you@example.com" required />
+        <button class="btn btn--solid" type="submit">Send me the pages</button>
+      </div>
+      <p class="note">{SIGNUP.note}</p>
+      <p class="error" role="alert" hidden>That didn’t go through. Please try again in a moment.</p>
+    </form>
+    <div class="done" role="status" hidden>
+      <p><strong>Thank you, you’re on the list.</strong> Here are the pages:</p>
+      <a class="btn btn--solid" href={pdf} download>Download the activity pages (PDF)</a>
+    </div>
+  </div>
+) : variant === 'pack' ? (
+  <a class="btn btn--solid oj-plain" href={pdf} download>Download the activity pages (PDF)</a>
+) : null}
+
+{on && (
+  <script is:inline>
+    (function () {
+      document.querySelectorAll('[data-oj-signup]:not([data-ready])').forEach(function (box) {
+        box.setAttribute('data-ready', '');
+        var form = box.querySelector('form');
+        var done = box.querySelector('.done');
+        var error = box.querySelector('.error');
+        var button = form.querySelector('button');
+        form.addEventListener('submit', function (e) {
+          if (!window.fetch || !window.URLSearchParams) return; // old browser: post the form normally
+          e.preventDefault();
+          button.disabled = true;
+          error.hidden = true;
+          // no-cors: the email service takes the signup; we can't read its reply and don't need to.
+          fetch(form.action, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(form)) })
+            .then(function () {
+              form.hidden = true;
+              done.hidden = false;
+              done.querySelector('a').focus();
+            })
+            .catch(function () {
+              button.disabled = false;
+              error.hidden = false;
+            });
+        });
+      });
+    })();
+  </script>
+)}
+
+<style>
+  .signup { display: grid; gap: 0.75rem; }
+  label { display: block; font-weight: 600; margin-bottom: 0.35rem; }
+  .fields { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  input {
+    flex: 1 1 14rem;
+    min-width: 0;
+    font: inherit;
+    padding: 0.55rem 0.9rem;
+    border: 2px solid var(--nzu);
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .note { font-size: 0.9rem; opacity: 0.8; margin: 0.6rem 0 0; }
+  .error { margin: 0.6rem 0 0; font-weight: 600; }
+  .done p { margin-bottom: 0.75rem; }
+  /* Both versions sit on the night background */
+  .btn--solid { background: var(--palm); border-color: var(--palm); color: var(--night); }
+  .btn--solid:hover { background: transparent; color: var(--palm); }
+  button[disabled] { opacity: 0.6; cursor: progress; }
+</style>

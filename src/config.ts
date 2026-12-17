@@ -32,3 +32,14 @@ export const ANALYTICS = {
   // Cloudflare Web Analytics token (free, no cookies). Paste it here to switch the counter on.
   cloudflareToken: '51b66b38ceb54a1cb9e8e5aec0ffe770',
 };
+
+export const SIGNUP = {
+  // The form address from your email service (Kit, MailerLite, Buttondown...).
+  // Paste it here to switch the email signup on. While it's '', the site shows
+  // the plain activity-pages download button and no signup form.
+  action: 'https://app.kit.com/forms/10346984/subscriptions',
+  // The name that service gives its email box: 'email' for most, 'email_address' for Kit.
+  emailField: 'email_address',
+  // The promise shown under the box. Keep it true.
+  note: 'I’ll only write when there’s Ojadili news, like Book Two. Unsubscribe any time.',
+};
