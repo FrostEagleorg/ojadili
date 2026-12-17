@@ -43,3 +43,10 @@ export const SIGNUP = {
   // The promise shown under the box. Keep it true.
   note: 'I’ll only write when there’s Ojadili news, like Book Two. Unsubscribe any time.',
 };
+
+// Ojadili's social pages, shown in the footer of every page.
+export const SOCIAL = [
+  { name: 'Instagram', url: 'https://www.instagram.com/thelegendofojadili/' },
+  { name: 'YouTube', url: 'https://www.youtube.com/@thelegendofojadili' },
+  { name: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61597451106720' },
+];
