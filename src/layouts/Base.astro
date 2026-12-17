@@ -1,14 +1,16 @@
 ---
 import '../styles/global.css';
-import { SITE, ANALYTICS } from '../config';
+import Signup from '../components/Signup.astro';
+import { SITE, ANALYTICS, SIGNUP } from '../config';
 
 interface Props {
   title?: string;
   description?: string;
   dark?: boolean;
   seoTitle?: string;
+  signup?: boolean;
 }
-const { title, description = SITE.description, dark = false, seoTitle } = Astro.props;
+const { title, description = SITE.description, dark = false, seoTitle, signup = true } = Astro.props;
 const pageTitle = seoTitle ?? (title ? `${title} | ${SITE.title}` : `${SITE.title}: The Back That Never Touched the Ground`);
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
@@ -61,6 +63,20 @@ const nav = [
     <main id="main">
       <slot />
     </main>
+    {signup && SIGNUP.action && (
+      <section class="signup-band" aria-labelledby="signup-band-title">
+        <div class="wrap band">
+          <div>
+            <h2 id="signup-band-title">Free activity pages</h2>
+            <p>
+              Match the Igbo words, guess who said it, remember Ojadili’s three promises and draw
+              your own chi. Two pages from the back of the book, free for your kids or your class.
+            </p>
+          </div>
+          <Signup variant="band" />
+        </div>
+      </section>
+    )}
     <footer class="site-footer">
       <div class="wrap foot">
         <p class="foot-mark">Ojadili</p>
@@ -113,6 +129,19 @@ const nav = [
   nav a[aria-current='page'] { border-bottom-color: var(--palm); }
   nav a.cta { background: var(--palm); color: var(--night); border: 0; border-radius: 999px; padding: 0.2rem 0.9rem 0.25rem; font-weight: 600; }
   nav a.cta:hover { background: var(--nzu); }
+
+  .signup-band { background: var(--night-2); color: var(--nzu); }
+  .band {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 1.5rem clamp(2rem, 6vw, 5rem);
+    padding-top: clamp(2.5rem, 6vw, 4rem);
+    padding-bottom: clamp(2.5rem, 6vw, 4rem);
+  }
+  .band h2 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); }
+  .band p { margin: 0; }
+  @media (max-width: 760px) { .band { grid-template-columns: 1fr; } }
 
   .site-footer { background: var(--night); color: var(--nzu); }
   .foot { padding-top: 3rem; padding-bottom: 3rem; display: grid; gap: 0.5rem; }
