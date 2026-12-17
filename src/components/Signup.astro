@@ -7,6 +7,7 @@ interface Props { variant?: 'pack' | 'band' }
 const { variant = 'pack' } = Astro.props;
 const on = Boolean(SIGNUP.action);
 const pdf = '/downloads/ojadili-activity-pages.pdf';
+const guide = '/downloads/ojadili-how-to-say-it.pdf';
 const id = `oj-email-${variant}`;
 ---
 {on ? (
@@ -15,18 +16,24 @@ const id = `oj-email-${variant}`;
       <label for={id}>Your email</label>
       <div class="fields">
         <input id={id} type="email" name={SIGNUP.emailField} autocomplete="email" placeholder="you@example.com" required />
-        <button class="btn btn--solid" type="submit">Send me the pages</button>
+        <button class="btn btn--solid" type="submit">Send me the pack</button>
       </div>
       <p class="note">{SIGNUP.note}</p>
       <p class="error" role="alert" hidden>That didn’t go through. Please try again in a moment.</p>
     </form>
     <div class="done" role="status" hidden>
-      <p><strong>Thank you, you’re on the list.</strong> Here are the pages:</p>
-      <a class="btn btn--solid" href={pdf} download>Download the activity pages (PDF)</a>
+      <p><strong>Thank you, you’re on the list.</strong> Here is your pack:</p>
+      <div class="files">
+        <a class="btn btn--solid" href={pdf} download>Activity pages (PDF)</a>
+        <a class="btn btn--solid" href={guide} download>How to say it guide (PDF)</a>
+      </div>
     </div>
   </div>
 ) : variant === 'pack' ? (
-  <a class="btn btn--solid oj-plain" href={pdf} download>Download the activity pages (PDF)</a>
+  <div class="files">
+    <a class="btn btn--solid" href={pdf} download>Activity pages (PDF)</a>
+    <a class="btn btn--solid" href={guide} download>How to say it guide (PDF)</a>
+  </div>
 ) : null}
 
 {on && (
@@ -77,6 +84,7 @@ const id = `oj-email-${variant}`;
   .note { font-size: 0.9rem; opacity: 0.8; margin: 0.6rem 0 0; }
   .error { margin: 0.6rem 0 0; font-weight: 600; }
   .done p { margin-bottom: 0.75rem; }
+  .files { display: flex; flex-wrap: wrap; gap: 0.6rem; }
   /* Both versions sit on the night background */
   .btn--solid { background: var(--palm); border-color: var(--palm); color: var(--night); }
   .btn--solid:hover { background: transparent; color: var(--palm); }
